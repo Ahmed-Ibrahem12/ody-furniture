@@ -1,50 +1,74 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
-import img1 from "../assets/d5-render--_eNaluvWv0-unsplash.jpg?w=1920&format=webp";
+import { useI18n } from "@/i18n/context";
+import heroLarge from "../assets/d5-render--_eNaluvWv0-unsplash.jpg?w=1920&format=webp";
+import heroSmall from "../assets/d5-render--_eNaluvWv0-unsplash.jpg?w=828&format=webp";
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: "easeOut" },
+});
 
 const Hero = () => {
+  const { t } = useI18n();
+
   return (
-    <div
-      className="relative w-full h-screen bg-cover bg-center flex justify-start items-center overflow-hidden"
-      style={{ backgroundImage: `url(${img1})` }}
-    >
-      <div className="absolute inset-0 bg-linear-to-l from-black/70 via-black/35 to-black/10" />
+    // الارتفاع = الشاشة ناقص الهيدر، و svh عشان شريط العنوان في الموبايل
+    <section className="relative w-full h-[calc(100svh-65px)] md:h-[calc(100svh-73px)] min-h-[520px] max-h-[900px] flex items-end md:items-center overflow-hidden bg-ink">
+      <img
+        src={heroLarge}
+        srcSet={`${heroSmall} 828w, ${heroLarge} 1920w`}
+        sizes="100vw"
+        alt=""
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-[35%_center] md:object-center"
+      />
 
-      <div className="relative z-10 text-start text-white p-6 md:p-15 font-ibm">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-4xl md:text-5xl font-bold"
-        >
-          حياة راقية، أناقة خالدة
-        </motion.h1>
+      {/* موبايل: التدرج من تحت. كمبيوتر: من ناحية الكلام (يمين في العربي، شمال في الإنجليزي) */}
+      <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/10 md:rtl:bg-linear-to-l md:ltr:bg-linear-to-r md:from-black/75 md:via-black/40 md:to-black/5" />
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="mt-4 text-lg md:text-xl max-w-2xl mx-auto md:w-md"
-        >
-          اكتشف مجموعتنا المختارة من الأثاث المصنوع يدوياً، حيث يلتقي التراث
-          الفني مع التصميم المعاصر لإنشاء مساحات لا تُنسى.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.35, ease: "easeOut" }}
-          className="mt-6"
-        >
-          <Link
-            to="/products"
-            className="inline-block bg-[#CBA65E] hover:bg-[#AF8B47] text-white font-medium rounded-lg text-sm px-6 py-3 transition-colors duration-300 focus:outline-none focus:ring-4 focus:ring-[#CBA65E]/40"
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-14 md:pb-0 text-white">
+        <div className="max-w-xl">
+          <m.span
+            {...fadeUp(0)}
+            className="inline-block text-xs md:text-sm font-medium text-[#E5C98F] tracking-wide mb-3 md:mb-4"
           >
-            استكشف المجموعات
-          </Link>
-        </motion.div>
+            {t("hero.eyebrow")}
+          </m.span>
+
+          <m.h1
+            {...fadeUp(0.1)}
+            className="text-[2rem] leading-[1.25] sm:text-4xl md:text-5xl md:leading-[1.2] font-bold"
+          >
+            {t("hero.title")}
+          </m.h1>
+
+          <m.p
+            {...fadeUp(0.2)}
+            className="mt-4 text-[15px] sm:text-base md:text-lg leading-relaxed text-white/85"
+          >
+            {t("hero.subtitle")}
+          </m.p>
+
+          <m.div {...fadeUp(0.3)} className="mt-7 flex flex-col sm:flex-row gap-3">
+            <Link
+              to="/products"
+              className="text-center bg-brand hover:bg-brand-hover text-ink font-bold rounded-xl text-sm px-7 py-3.5 transition-colors duration-300 focus:outline-none focus:ring-4 focus:ring-brand/40"
+            >
+              {t("hero.cta")}
+            </Link>
+            <Link
+              to="/about"
+              className="text-center border border-white/40 hover:border-white hover:bg-white/10 text-white font-medium rounded-xl text-sm px-7 py-3.5 transition-colors duration-300"
+            >
+              {t("hero.secondary")}
+            </Link>
+          </m.div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

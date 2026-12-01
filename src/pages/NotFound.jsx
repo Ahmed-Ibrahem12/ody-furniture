@@ -1,58 +1,48 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Home, Search } from "lucide-react";
+import { useI18n } from "@/i18n/context";
 
 const NotFound = () => {
+  const { t } = useI18n();
+
   return (
-    <div
-      className="min-h-[70vh] flex flex-col items-center justify-center gap-6 px-4 text-center font-ibm bg-white"
-      dir="rtl"
-    >
-      <motion.div
+    <div className="min-h-[70vh] flex flex-col items-center justify-center gap-6 px-4 py-16 text-center bg-white">
+      <m.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.5 }}
         className="relative"
       >
-        <span className="text-[120px] md:text-[160px] font-bold text-gray-100 leading-none select-none">
+        <span
+          className="text-[120px] md:text-[160px] font-bold text-gray-100 leading-none select-none"
+          aria-hidden="true"
+        >
           404
         </span>
-        <span className="absolute inset-0 flex items-center justify-center text-2xl md:text-3xl font-bold text-gray-800">
-          الصفحة غير موجودة
-        </span>
-      </motion.div>
+        <h1 className="absolute inset-0 flex items-center justify-center text-2xl md:text-3xl font-bold text-gray-900">
+          {t("notFound.title")}
+        </h1>
+      </m.div>
 
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.15 }}
-        className="text-gray-500 max-w-md"
-      >
-        يبدو أن الصفحة التي تبحث عنها غير موجودة أو تم نقلها. تحقق من الرابط أو
-        عد إلى الصفحة الرئيسية لمتابعة تصفح مجموعاتنا.
-      </motion.p>
+      <p className="text-gray-600 max-w-md">{t("notFound.text")}</p>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="flex flex-col sm:flex-row gap-3 mt-2"
-      >
+      <div className="flex flex-col sm:flex-row gap-3 mt-2">
         <Link
           to="/"
-          className="flex items-center justify-center gap-2 bg-[#111111] text-white px-6 py-3 rounded-lg font-medium hover:bg-[#CBA65E] transition-colors duration-300"
+          className="flex items-center justify-center gap-2 bg-ink text-white px-6 py-3 rounded-xl font-medium hover:bg-brand-ink transition-colors duration-300"
         >
           <Home size={18} />
-          العودة للرئيسية
+          {t("notFound.home")}
         </Link>
         <Link
           to="/products"
-          className="flex items-center justify-center gap-2 bg-white border-2 border-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-[#CBA65E] hover:text-[#CBA65E] transition-colors duration-300"
+          className="flex items-center justify-center gap-2 bg-white border-2 border-gray-200 text-gray-800 px-6 py-3 rounded-xl font-medium hover:border-brand hover:text-brand-ink transition-colors duration-300"
         >
           <Search size={18} />
-          تصفح المنتجات
+          {t("notFound.products")}
         </Link>
-      </motion.div>
+      </div>
     </div>
   );
 };

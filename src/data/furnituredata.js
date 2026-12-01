@@ -1,81 +1,38 @@
-const bedroomImages = Object.values(
-  import.meta.glob("../assets/products/bedroom/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    import: "default",
-    query: { w: 500, format: "webp" },
-  }),
-);
+// صورة صغيرة (500px) للكروت، وصورة أكبر (900px) لصفحة المنتج بس
+const thumbs = import.meta.glob("../assets/products/*/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+  query: { w: 500, format: "webp" },
+});
+const larges = import.meta.glob("../assets/products/*/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+  query: { w: 900, format: "webp" },
+});
 
-const decorImages = Object.values(
-  import.meta.glob("../assets/products/decor/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    import: "default",
-    query: { w: 500, format: "webp" },
-  }),
-);
+const images = (folder) =>
+  Object.keys(thumbs)
+    .filter((path) => path.includes(`/products/${folder}/`))
+    .sort()
+    .map((path) => ({ thumbnail: thumbs[path], image: larges[path] }));
 
-const desksImages = Object.values(
-  import.meta.glob("../assets/products/desks/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    import: "default",
-    query: { w: 500, format: "webp" },
-  }),
-);
-
-const chairsImages = Object.values(
-  import.meta.glob("../assets/products/chairs/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    import: "default",
-    query: { w: 500, format: "webp" },
-  }),
-);
-
-const livingroomImages = Object.values(
-  import.meta.glob("../assets/products/livingroom/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    import: "default",
-    query: { w: 500, format: "webp" },
-  }),
-);
-
-const tablesImages = Object.values(
-  import.meta.glob("../assets/products/tables/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    import: "default",
-    query: { w: 500, format: "webp" },
-  }),
-);
-
-const sofaImages = Object.values(
-  import.meta.glob("../assets/products/sofa/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    import: "default",
-    query: { w: 500, format: "webp" },
-  }),
-);
-
-const kanabImages = Object.values(
-  import.meta.glob("../assets/products/kanab/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    import: "default",
-    query: { w: 500, format: "webp" },
-  }),
-);
-
+// كل نص له نسخة عربي وإنجليزي { ar, en }
 const woodTypes = [
-  "خشب البلوط",
-  "خشب الجوز",
-  "خشب الصنوبر",
-  "خشب الساج",
-  "خشب الزان",
+  { ar: "خشب البلوط", en: "Oak wood" },
+  { ar: "خشب الجوز", en: "Walnut wood" },
+  { ar: "خشب الصنوبر", en: "Pine wood" },
+  { ar: "خشب الساج", en: "Teak wood" },
+  { ar: "خشب الزان", en: "Beech wood" },
 ];
 const finishes = [
-  "تشطيب مطفي",
-  "تشطيب لامع",
-  "تشطيب طبيعي",
-  "تشطيب رمادي عصري",
+  { ar: "تشطيب مطفي", en: "Matte finish" },
+  { ar: "تشطيب لامع", en: "Glossy finish" },
+  { ar: "تشطيب طبيعي", en: "Natural finish" },
+  { ar: "تشطيب رمادي عصري", en: "Modern grey finish" },
 ];
+
 const pick = (items, index) => items[index % items.length];
+
 // أرقام ثابتة مبنية على الـ id بدل Math.random عشان السعر ميتغيرش مع كل ريفرش
 const seeded = (seed) => {
   let h = 2166136261;
@@ -91,141 +48,200 @@ const fixedDiscount = (seed) =>
 
 const sectionsConfig = [
   {
-    images: bedroomImages,
+    images: images("bedroom"),
     key: "bedroom",
-    room: "غرفة نوم",
+    room: "bedroom",
     priceRange: [499, 1899],
     types: [
-      "سرير مزدوج",
-      "سرير مفرد",
-      "دولاب ملابس",
-      "كومودينو بأدراج",
-      "تسريحة أنيقة",
-      "صندوق سرير خشبي",
+      { ar: "سرير مزدوج", en: "Double bed" },
+      { ar: "سرير مفرد", en: "Single bed" },
+      { ar: "دولاب ملابس", en: "Wardrobe" },
+      { ar: "كومودينو بأدراج", en: "Nightstand with drawers" },
+      { ar: "تسريحة أنيقة", en: "Elegant dresser" },
+      { ar: "صندوق سرير خشبي", en: "Wooden storage bed" },
     ],
     modifiers: [
-      "فاخر",
-      "عصري",
-      "كلاسيك",
-      "بسيط وأنيق",
-      "بتصميم إيطالي",
-      "بلمسة ذهبية",
+      { ar: "فاخر", en: "Luxury" },
+      { ar: "عصري", en: "Modern" },
+      { ar: "كلاسيك", en: "Classic" },
+      { ar: "بسيط وأنيق", en: "Minimal" },
+      { ar: "بتصميم إيطالي", en: "Italian-style" },
+      { ar: "بلمسة ذهبية", en: "Gold-accented" },
     ],
   },
   {
-    images: decorImages,
+    images: images("decor"),
     key: "decor",
-    room: "إضاءة وديكور",
+    room: "decor",
     priceRange: [79, 599],
     types: [
-      "لمبة أرضية",
-      "لمبة مكتب",
-      "ثريا معلقة",
-      "مرآة دائرية",
-      "مرآة أرضية",
-      "لوحة ديكور",
-      "شمعدان معدني",
+      { ar: "لمبة أرضية", en: "Floor lamp" },
+      { ar: "لمبة مكتب", en: "Desk lamp" },
+      { ar: "ثريا معلقة", en: "Pendant chandelier" },
+      { ar: "مرآة دائرية", en: "Round mirror" },
+      { ar: "مرآة أرضية", en: "Floor mirror" },
+      { ar: "لوحة ديكور", en: "Wall art" },
+      { ar: "شمعدان معدني", en: "Metal candle holder" },
     ],
     modifiers: [
-      "ذهبية اللون",
-      "بتصميم مودرن",
-      "فاخرة",
-      "بإطار خشبي",
-      "بلمسة معدنية",
+      { ar: "ذهبية اللون", en: "Gold" },
+      { ar: "بتصميم مودرن", en: "Modern" },
+      { ar: "فاخرة", en: "Luxury" },
+      { ar: "بإطار خشبي", en: "Wood-framed" },
+      { ar: "بلمسة معدنية", en: "Metal-accented" },
     ],
   },
   {
-    images: desksImages,
+    images: images("desks"),
     key: "desk",
-    room: "مكتب",
+    room: "office",
     priceRange: [249, 899],
-    types: ["مكتب عمل", "مكتب زاوية", "مكتب كمبيوتر", "مكتب كتابة"],
-    modifiers: ["عصري", "بتصميم بسيط", "بأدراج جانبية", "فاخر بمساحة تخزين"],
+    types: [
+      { ar: "مكتب عمل", en: "Work desk" },
+      { ar: "مكتب زاوية", en: "Corner desk" },
+      { ar: "مكتب كمبيوتر", en: "Computer desk" },
+      { ar: "مكتب كتابة", en: "Writing desk" },
+    ],
+    modifiers: [
+      { ar: "عصري", en: "Modern" },
+      { ar: "بتصميم بسيط", en: "Minimal" },
+      { ar: "بأدراج جانبية", en: "with side drawers" },
+      { ar: "فاخر بمساحة تخزين", en: "Luxury storage" },
+    ],
   },
   {
-    images: chairsImages,
+    images: images("chairs"),
     key: "chair",
-    room: "غرفة سفرة",
+    room: "dining",
     priceRange: [99, 449],
-    types: ["كرسي طعام", "كرسي مكتب", "كرسي بذراعين", "كرسي هزاز"],
-    modifiers: ["جلد طبيعي", "قماش مبطن", "خشبي كلاسيك", "بتصميم عصري"],
+    types: [
+      { ar: "كرسي طعام", en: "Dining chair" },
+      { ar: "كرسي مكتب", en: "Office chair" },
+      { ar: "كرسي بذراعين", en: "Armchair" },
+      { ar: "كرسي هزاز", en: "Rocking chair" },
+    ],
+    modifiers: [
+      { ar: "جلد طبيعي", en: "Genuine leather" },
+      { ar: "قماش مبطن", en: "Upholstered" },
+      { ar: "خشبي كلاسيك", en: "Classic wooden" },
+      { ar: "بتصميم عصري", en: "Modern" },
+    ],
   },
   {
-    images: livingroomImages,
+    images: images("livingroom"),
     key: "livingroom",
-    room: "صالون",
+    room: "living",
     priceRange: [149, 799],
     types: [
-      "طاولة قهوة",
-      "طاولة تلفزيون",
-      "رف كتب مفتوح",
-      "وحدة تلفزيون",
-      "طاولة جانبية",
-    ],
-    modifiers: ["زجاجية", "خشبية", "بتصميم مينيمال", "فاخرة"],
-  },
-  {
-    images: tablesImages,
-    key: "table",
-    room: "غرفة سفرة",
-    priceRange: [349, 1299],
-    types: ["طاولة طعام مستطيلة", "طاولة طعام دائرية", "طاولة بار"],
-    modifiers: ["خشب بلوط", "بتصميم عصري", "فاخرة لـ 6 أشخاص"],
-  },
-  {
-    images: [...sofaImages, ...kanabImages],
-    key: "sofa",
-    room: "صالون",
-    priceRange: [699, 2299],
-    types: [
-      "كنبة قماش",
-      "كنبة جلد",
-      "كنبة زاوية",
-      "كنبة ثنائية",
-      "كنبة ثلاثية",
+      { ar: "طاولة قهوة", en: "Coffee table" },
+      { ar: "طاولة تلفزيون", en: "TV table" },
+      { ar: "رف كتب مفتوح", en: "Open bookshelf" },
+      { ar: "وحدة تلفزيون", en: "TV unit" },
+      { ar: "طاولة جانبية", en: "Side table" },
     ],
     modifiers: [
-      "رمادية مودرن",
-      "بنية كلاسيك",
-      "بيج فاخرة",
-      "زاوية كبيرة مريحة",
+      { ar: "زجاجية", en: "Glass" },
+      { ar: "خشبية", en: "Wooden" },
+      { ar: "بتصميم مينيمال", en: "Minimal" },
+      { ar: "فاخرة", en: "Luxury" },
+    ],
+  },
+  {
+    images: images("tables"),
+    key: "table",
+    room: "dining",
+    priceRange: [349, 1299],
+    types: [
+      { ar: "طاولة طعام مستطيلة", en: "Rectangular dining table" },
+      { ar: "طاولة طعام دائرية", en: "Round dining table" },
+      { ar: "طاولة بار", en: "Bar table" },
+    ],
+    modifiers: [
+      { ar: "خشب بلوط", en: "Oak" },
+      { ar: "بتصميم عصري", en: "Modern" },
+      { ar: "فاخرة لـ 6 أشخاص", en: "Luxury 6-seater" },
+    ],
+  },
+  {
+    images: [...images("sofa"), ...images("kanab")],
+    key: "sofa",
+    room: "living",
+    priceRange: [699, 2299],
+    types: [
+      { ar: "كنبة قماش", en: "Fabric sofa" },
+      { ar: "كنبة جلد", en: "Leather sofa" },
+      { ar: "كنبة زاوية", en: "Corner sofa" },
+      { ar: "كنبة ثنائية", en: "Two-seater sofa" },
+      { ar: "كنبة ثلاثية", en: "Three-seater sofa" },
+    ],
+    modifiers: [
+      { ar: "رمادية مودرن", en: "Modern grey" },
+      { ar: "بنية كلاسيك", en: "Classic brown" },
+      { ar: "بيج فاخرة", en: "Luxury beige" },
+      { ar: "زاوية كبيرة مريحة", en: "Large comfy" },
     ],
   },
 ];
 
+const ROOM_NAMES = {
+  living: { ar: "صالون", en: "living room" },
+  bedroom: { ar: "غرفة نوم", en: "bedroom" },
+  dining: { ar: "غرفة سفرة", en: "dining room" },
+  office: { ar: "مكتب", en: "office" },
+  decor: { ar: "إضاءة وديكور", en: "space" },
+};
+
 const buildProducts = (config) =>
-  config.images.map((thumbnail, index) => {
+  config.images.map(({ thumbnail, image }, index) => {
     const id = `${config.key}-${index + 1}`;
     const type = pick(config.types, index);
-    const modifier = pick(
-      config.modifiers,
-      Math.floor(index / config.types.length),
-    );
+    const modifier = pick(config.modifiers, Math.floor(index / config.types.length));
+    const wood = pick(woodTypes, index);
+    const finish = pick(finishes, index + 1);
+    const roomName = ROOM_NAMES[config.room];
+
+    // الإنجليزي: الصفة قبل الاسم إلا لو بتبدأ بـ "with"
+    const enTitle = modifier.en.startsWith("with")
+      ? `${type.en} ${modifier.en}`
+      : `${modifier.en} ${type.en.charAt(0).toLowerCase()}${type.en.slice(1)}`;
 
     return {
       id,
-      title: `${type} ${modifier}`,
-      description: `${type} ${modifier} مصنوع من ${pick(woodTypes, index)} بجودة عالية، ${pick(finishes, index + 1)}، مثالي لإضافة لمسة من الفخامة إلى ${config.room}.`,
       room: config.room,
       category: config.key,
-      brand: "أوريليان",
-      wood_type: pick(woodTypes, index),
-      finish: pick(finishes, index + 1),
       price: fixedPrice(id, config.priceRange[0], config.priceRange[1]),
       discountPercentage: fixedDiscount(id),
       thumbnail,
+      image,
+      text: {
+        ar: {
+          title: `${type.ar} ${modifier.ar}`,
+          description: `${type.ar} ${modifier.ar} مصنوع من ${wood.ar} بجودة عالية، ${finish.ar}، مثالي لإضافة لمسة من الفخامة إلى ${roomName.ar}.`,
+          wood_type: wood.ar,
+          finish: finish.ar,
+        },
+        en: {
+          title: enTitle,
+          description: `A ${enTitle.toLowerCase()} crafted from high-quality ${wood.en.toLowerCase()} with a ${finish.en.toLowerCase()} — perfect for adding a touch of luxury to your ${roomName.en}.`,
+          wood_type: wood.en,
+          finish: finish.en,
+        },
+      },
     };
   });
 
 const furnitureProducts = sectionsConfig.flatMap(buildProducts);
 
-export const roomsList = [
-  "الكل",
-  "صالون",
-  "غرفة نوم",
-  "غرفة سفرة",
-  "مكتب",
-  "إضاءة وديكور",
-];
+// ترتيب الأقسام في الفلاتر
+export const ROOM_KEYS = ["living", "bedroom", "dining", "office", "decor"];
+
+// نصوص المنتج باللغة المطلوبة
+export const getProductText = (product, lang) =>
+  product.text?.[lang] ?? product.text?.ar ?? {};
+
+export const getEffectivePrice = (product) =>
+  product.discountPercentage > 0
+    ? product.price - (product.price * product.discountPercentage) / 100
+    : product.price;
 
 export default furnitureProducts;

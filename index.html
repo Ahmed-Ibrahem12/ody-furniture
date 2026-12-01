@@ -4,14 +4,35 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="أوريليان هيريتيج - أثاث يدوي الصنع يجمع بين التراث الفني والتصميم المعاصر" />
+    <meta name="theme-color" content="#111111" />
     <title>أوريليان هيريتيج | أثاث فاخر</title>
+    <meta
+      name="description"
+      content="أوريليان هيريتيج - أثاث يدوي الصنع يجمع بين التراث الفني والتصميم المعاصر"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="أوريليان هيريتيج | Aurelian Heritage" />
+    <meta
+      property="og:description"
+      content="أثاث يدوي الصنع يجمع بين التراث الفني والتصميم المعاصر — Handcrafted furniture where heritage meets contemporary design."
+    />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // اقرأ اللغة المحفوظة قبل ما الصفحة ترسم، عشان متقلبش من عربي لإنجليزي قدام العميل
+      try {
+        if (localStorage.getItem("aurelien_lang") === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

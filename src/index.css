@@ -4,6 +4,16 @@
 @theme {
   --font-ibm: "IBM Plex Sans Arabic", sans-serif;
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  /* ألوان البراند:
+     brand       → الدهبي الأساسي، للخلفيات والزخارف (الكلام عليه يبقى ink)
+     brand-hover → دهبي أغمق شوية للـ hover على الأزرار الدهبي
+     brand-ink   → دهبي غامق للكلام على خلفية بيضا (تباين 5:1)
+     ink         → الأسود الأساسي */
+  --color-brand: #cba65e;
+  --color-brand-hover: #b8924a;
+  --color-brand-ink: #8a6a2c;
+  --color-ink: #111111;
 }
 
 @layer base {
@@ -17,5 +27,15 @@
   button,
   [role="button"] {
     cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-ink);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
