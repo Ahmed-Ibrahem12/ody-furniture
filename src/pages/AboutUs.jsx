@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import img3 from "../assets/kam-idris-U39FPHKfDu0-unsplash.jpg";
+import img3 from "../assets/kam-idris-U39FPHKfDu0-unsplash.jpg?w=1400&format=webp";
 
 const values = [
   {
@@ -47,13 +47,13 @@ const AboutUs = () => {
       </div>
 
       {/* Story */}
-      <div className="flex flex-col md:flex-row-reverse items-center gap-10 py-16 px-4 md:px-8 lg:px-16 bg-white">
+      <div className="flex flex-col md:flex-row items-center gap-10 py-16 px-4 md:px-8 lg:px-16 bg-white">
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="flex-1 flex flex-col gap-4 items-end text-end"
+          className="flex-1 flex flex-col gap-4 items-start text-start"
         >
           <h2 className="text-3xl font-bold text-gray-800 relative pb-3">
             قصتنا
@@ -144,7 +144,7 @@ const AboutUs = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="flex items-start gap-4 text-end relative pr-6"
+              className="flex items-start gap-4 text-start relative pr-6"
             >
               <div className="absolute right-0 top-1.5 w-4 h-4 rounded-full bg-[#CBA65E] border-4 border-white shadow" />
               <div className="flex-1">

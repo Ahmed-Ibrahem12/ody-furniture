@@ -2,6 +2,7 @@ const bedroomImages = Object.values(
   import.meta.glob("../assets/products/bedroom/*.{jpg,jpeg,png,webp}", {
     eager: true,
     import: "default",
+    query: { w: 500, format: "webp" },
   }),
 );
 
@@ -75,10 +76,18 @@ const finishes = [
   "تشطيب رمادي عصري",
 ];
 const pick = (items, index) => items[index % items.length];
-const randomPrice = (min, max) =>
-  Number((Math.random() * (max - min) + min).toFixed(2));
-const randomDiscount = () =>
-  Math.random() > 0.55 ? [5, 10, 15, 20, 25][Math.floor(Math.random() * 5)] : 0;
+// أرقام ثابتة مبنية على الـ id بدل Math.random عشان السعر ميتغيرش مع كل ريفرش
+const seeded = (seed) => {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return ((h >>> 0) % 10000) / 10000;
+};
+const fixedPrice = (seed, min, max) =>
+  Math.round(seeded(seed) * (max - min) + min);
+const fixedDiscount = (seed) =>
+  seeded(seed + "-d") > 0.55
+    ? [5, 10, 15, 20, 25][Math.floor(seeded(seed + "-p") * 5)]
+    : 0;
 
 const sectionsConfig = [
   {
@@ -186,6 +195,7 @@ const sectionsConfig = [
 
 const buildProducts = (config) =>
   config.images.map((thumbnail, index) => {
+    const id = `${config.key}-${index + 1}`;
     const type = pick(config.types, index);
     const modifier = pick(
       config.modifiers,
@@ -193,7 +203,7 @@ const buildProducts = (config) =>
     );
 
     return {
-      id: `${config.key}-${index + 1}`,
+      id,
       title: `${type} ${modifier}`,
       description: `${type} ${modifier} مصنوع من ${pick(woodTypes, index)} بجودة عالية، ${pick(finishes, index + 1)}، مثالي لإضافة لمسة من الفخامة إلى ${config.room}.`,
       room: config.room,
@@ -201,8 +211,8 @@ const buildProducts = (config) =>
       brand: "أوريليان",
       wood_type: pick(woodTypes, index),
       finish: pick(finishes, index + 1),
-      price: randomPrice(config.priceRange[0], config.priceRange[1]),
-      discountPercentage: randomDiscount(),
+      price: fixedPrice(id, config.priceRange[0], config.priceRange[1]),
+      discountPercentage: fixedDiscount(id),
       thumbnail,
     };
   });

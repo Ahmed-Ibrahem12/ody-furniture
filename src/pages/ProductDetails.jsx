@@ -25,8 +25,6 @@ function ProductDetails() {
   );
 
   if (!product) {
-    console.log("الـ ID المطلوب من الـ URL هو:", id);
-    console.log("المنتجات المتاحة في الداتا هي:", furnitureProducts);
 
     return (
       <div className="flex flex-col items-center justify-center py-32 px-6 font-ibm text-center">
@@ -97,7 +95,7 @@ function ProductDetails() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.2 }}
           onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 text-gray-500 hover:text-gray-955 mb-8 font-medium text-sm transition-colors duration-200 cursor-pointer"
+          className="flex items-center gap-1.5 text-gray-500 hover:text-gray-950 mb-8 font-medium text-sm transition-colors duration-200 cursor-pointer"
         >
           <ArrowRight className="w-4 h-4" />
           <span>العودة للمنتجات</span>
@@ -144,7 +142,7 @@ function ProductDetails() {
 
             <motion.h1
               variants={itemVariants}
-              className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 leading-tight"
+              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight"
             >
               {product.title}
             </motion.h1>
@@ -190,7 +188,7 @@ function ProductDetails() {
             >
               {hasDiscount ? (
                 <>
-                  <span className="text-3xl font-black text-[#CBA65E]">
+                  <span className="text-3xl font-bold text-[#CBA65E]">
                     {discountedPrice}{" "}
                     <span className="text-sm font-bold">ج.م</span>
                   </span>
@@ -199,7 +197,7 @@ function ProductDetails() {
                   </span>
                 </>
               ) : (
-                <span className="text-3xl font-black text-[#CBA65E]">
+                <span className="text-3xl font-bold text-[#CBA65E]">
                   {product.price} <span className="text-sm font-bold">ج.م</span>
                 </span>
               )}
@@ -312,22 +310,22 @@ function ProductDetails() {
                       )}
                     </div>
 
-                    <h3 className="font-bold text-gray-800 text-sm truncate text-end">
+                    <h3 className="font-bold text-gray-800 text-sm truncate text-start">
                       {related.title}
                     </h3>
 
-                    <div className="flex items-center justify-end gap-1.5 mt-1">
+                    <div className="flex items-center justify-start gap-1.5 mt-1">
                       {relatedHasDiscount ? (
                         <>
                           <span className="text-gray-400 text-xs line-through">
                             {related.price} ج.م
                           </span>
-                          <span className="text-[#CBA65E] font-black text-sm">
+                          <span className="text-[#CBA65E] font-bold text-sm">
                             {relatedDiscountedPrice} ج.م
                           </span>
                         </>
                       ) : (
-                        <span className="text-[#CBA65E] font-black text-sm">
+                        <span className="text-[#CBA65E] font-bold text-sm">
                           {related.price} ج.م
                         </span>
                       )}

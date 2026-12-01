@@ -14,7 +14,7 @@ const NotFound = () => {
         transition={{ duration: 0.6 }}
         className="relative"
       >
-        <span className="text-[120px] md:text-[160px] font-black text-gray-100 leading-none select-none">
+        <span className="text-[120px] md:text-[160px] font-bold text-gray-100 leading-none select-none">
           404
         </span>
         <span className="absolute inset-0 flex items-center justify-center text-2xl md:text-3xl font-bold text-gray-800">

@@ -237,28 +237,28 @@ const Products = () => {
                         </button>
                       </div>
 
-                      <h3 className="font-bold text-gray-800 text-base truncate text-end">
+                      <h3 className="font-bold text-gray-800 text-base truncate text-start">
                         {product.title}
                       </h3>
 
-                      <p className="text-gray-400 text-xs mt-1 text-end">
+                      <p className="text-gray-400 text-xs mt-1 text-start">
                         {product.wood_type} · {product.finish}
                       </p>
 
                       
 
-                      <div className="flex items-center justify-end gap-2 mt-2">
+                      <div className="flex items-center justify-start gap-2 mt-2">
                         {hasDiscount ? (
                           <>
                             <span className="text-gray-400 text-sm line-through">
                               {product.price} ج.م
                             </span>
-                            <span className="text-[#CBA65E] font-black">
+                            <span className="text-[#CBA65E] font-bold">
                               {discountedPrice} ج.م
                             </span>
                           </>
                         ) : (
-                          <span className="text-[#CBA65E] font-black">
+                          <span className="text-[#CBA65E] font-bold">
                             {product.price} ج.م
                           </span>
                         )}

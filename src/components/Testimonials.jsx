@@ -50,11 +50,11 @@ const Testimonials = () => {
           >
             <Quote className="text-[#CBA65E]/30" size={32} />
 
-            <p className="text-gray-600 text-sm leading-relaxed text-end">
+            <p className="text-gray-600 text-sm leading-relaxed text-start">
               {t.text}
             </p>
 
-            <div className="flex items-center gap-1 justify-end">
+            <div className="flex items-center gap-1 justify-start">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
                   key={i}
@@ -68,13 +68,13 @@ const Testimonials = () => {
               ))}
             </div>
 
-            <div className="flex items-center gap-3 justify-end pt-2 border-t border-gray-100">
-              <div className="text-end">
-                <p className="font-bold text-gray-800 text-sm">{t.name}</p>
-                <p className="text-gray-400 text-xs">{t.role}</p>
-              </div>
+            <div className="flex items-center gap-3 justify-start pt-2 border-t border-gray-100">
               <div className="w-10 h-10 rounded-full bg-[#CBA65E]/10 flex items-center justify-center text-[#CBA65E] font-bold text-sm flex-shrink-0">
                 {t.name.charAt(0)}
+              </div>
+              <div className="text-start">
+                <p className="font-bold text-gray-800 text-sm">{t.name}</p>
+                <p className="text-gray-400 text-xs">{t.role}</p>
               </div>
             </div>
           </motion.div>

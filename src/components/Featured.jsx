@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import img3 from "../assets/austin-ramsey-rbi4q0-b-8g-unsplash (2).jpg";
-import furnitureProducts from "@/data/furnitureData";
+import img3 from "../assets/austin-ramsey-rbi4q0-b-8g-unsplash (2).jpg?w=900&format=webp";
+import furnitureProducts from "@/data/furnituredata";
 import Testimonials from "./Testimonials";
 
 const roomOrder = ["صالون", "غرفة نوم", "غرفة سفرة", "مكتب", "إضاءة وديكور"];
@@ -30,7 +30,7 @@ const Featured = () => {
   return (
     <div className="flex flex-col font-ibm">
       {/* المجموعات المختارة */}
-      <div className="flex flex-col bg-white py-16 px-4 md:px-8 lg:px-16 gap-8 items-end">
+      <div className="flex flex-col bg-white py-16 px-4 md:px-8 lg:px-16 gap-8 items-start">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -60,6 +60,8 @@ const Featured = () => {
               >
                 <motion.img
                   src={item.src}
+                  loading="lazy"
+                  decoding="async"
                   alt={item.title}
                   className="w-full h-80 object-cover"
                   whileHover={{ scale: 1.06 }}
@@ -69,7 +71,7 @@ const Featured = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500" />
 
                 <div className="absolute bottom-0 right-0 p-6 w-full text-right pointer-events-none">
-                  <h2 className="text-white text-2xl font-extrabold drop-shadow-md tracking-tight">
+                  <h2 className="text-white text-2xl font-bold drop-shadow-md tracking-tight">
                     {item.title}
                   </h2>
                   <div className="h-1 w-0 bg-[#CBA65E] mt-2 rounded-full group-hover:w-20 transition-all duration-500 ease-out" />
@@ -81,7 +83,7 @@ const Featured = () => {
       </div>
 
       {/* الأكثر مبيعاً */}
-      <div className="flex flex-col bg-gray-50 py-16 px-4 md:px-8 lg:px-16 gap-8 items-end">
+      <div className="flex flex-col bg-gray-50 py-16 px-4 md:px-8 lg:px-16 gap-8 items-start">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -112,12 +114,13 @@ const Featured = () => {
                 transition={{ duration: 0.4, delay: (index % 4) * 0.08 }}
               >
                 <Link
-                  to={`/products?room=${encodeURIComponent(product.room)}`}
+                  to={`/products/${product.id}`}
                   className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg border border-gray-100 p-3 transition-shadow duration-300 cursor-pointer group block"
                 >
                   <div className="relative overflow-hidden rounded-lg mb-3 bg-gray-50">
                     <img
                       src={product.thumbnail}
+                      decoding="async"
                       alt={product.title}
                       loading="lazy"
                       className="w-full h-36 object-cover group-hover:scale-105 transition-transform duration-500"
@@ -129,23 +132,23 @@ const Featured = () => {
                     )}
                   </div>
 
-                  <h3 className="font-bold text-gray-800 text-sm truncate text-end">
+                  <h3 className="font-bold text-gray-800 text-sm truncate text-start">
                     {product.title}
                   </h3>
 
-                  <div className="flex items-center justify-end gap-1.5 mt-1">
+                  <div className="flex items-center justify-start gap-1.5 mt-1">
                     {hasDiscount ? (
                       <>
                         <span className="text-gray-400 text-xs line-through">
-                          ${product.price}
+                          {product.price} ج.م
                         </span>
-                        <span className="text-[#CBA65E] font-black text-sm">
-                          ${discountedPrice}
+                        <span className="text-[#CBA65E] font-bold text-sm">
+                          {discountedPrice} ج.م
                         </span>
                       </>
                     ) : (
-                      <span className="text-[#CBA65E] font-black text-sm">
-                        ${product.price}
+                      <span className="text-[#CBA65E] font-bold text-sm">
+                        {product.price} ج.م
                       </span>
                     )}
                   </div>
@@ -166,13 +169,13 @@ const Featured = () => {
       <Testimonials />
 
       {/* فن الصناعة اليدوية */}
-      <div className="flex flex-col md:flex-row-reverse justify-around bg-white w-full py-16 px-4 md:px-8 lg:px-16 gap-10 items-center">
+      <div className="flex flex-col md:flex-row justify-around bg-white w-full py-16 px-4 md:px-8 lg:px-16 gap-10 items-center">
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="flex flex-col gap-5 items-end text-end max-w-xl"
+          className="flex flex-col gap-5 items-start text-start max-w-xl"
         >
           <h1 className="text-3xl md:text-4xl font-bold text-gray-800 relative pb-3">
             فن الصناعة اليدوية
@@ -190,7 +193,7 @@ const Featured = () => {
             والرؤية العصرية."
           </p>
 
-          <div className="flex flex-row gap-8 items-center mt-4 w-full justify-end">
+          <div className="flex flex-row gap-8 items-center mt-4 w-full justify-start">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
                 <p className="font-bold text-2xl text-[#CBA65E]">
@@ -211,7 +214,9 @@ const Featured = () => {
         >
           <img
             src={img3}
-            alt="Craftsmanship"
+            alt="الصناعة اليدوية"
+            loading="lazy"
+            decoding="async"
             className="w-full md:w-[420px] h-80 object-cover rounded-lg shadow-lg"
           />
         </motion.div>
@@ -230,7 +235,7 @@ const Featured = () => {
           <input
             type="email"
             placeholder="بريدك الإلكتروني"
-            className="w-full sm:flex-1 px-4 py-2.5 rounded-lg border border-gray-300 text-end focus:outline-none focus:ring-2 focus:ring-[#CBA65E]"
+            className="w-full sm:flex-1 px-4 py-2.5 rounded-lg border border-gray-300 text-start focus:outline-none focus:ring-2 focus:ring-[#CBA65E]"
           />
           <button className="w-full sm:w-auto bg-[#CBA65E] text-white px-6 py-2.5 rounded-lg hover:bg-[#b38f4c] transition-colors duration-300">
             اشترك الآن

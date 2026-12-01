@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import furnitureProducts from "@/data/furnitureData";
+import furnitureProducts from "@/data/furnituredata";
 
 export const getProducts = createAsyncThunk(
   "products/getProducts",

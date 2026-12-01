@@ -47,16 +47,17 @@ const CartDrawer = () => {
           >
             {/* Header */}
             <div className="flex items-center justify-between p-5 border-b border-gray-100">
+              <h2 className="text-lg font-bold text-gray-800">
+                سلة المشتريات ({totalItems})
+              </h2>
               <button
                 type="button"
                 onClick={() => dispatch(closeCart())}
                 className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500 transition-colors duration-200"
+                aria-label="إغلاق السلة"
               >
                 <X size={20} />
               </button>
-              <h2 className="text-lg font-bold text-gray-800">
-                سلة المشتريات ({totalItems})
-              </h2>
             </div>
 
             {/* Items */}
@@ -87,25 +88,26 @@ const CartDrawer = () => {
                         className="w-20 h-20 object-cover rounded-lg bg-gray-50 flex-shrink-0"
                       />
 
-                      <div className="flex-1 flex flex-col text-end">
+                      <div className="flex-1 min-w-0 flex flex-col text-start">
                         <div className="flex items-start justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => dispatch(removeFromCart(item.id))}
-                            className="text-gray-300 hover:text-red-500 transition-colors duration-200 mt-0.5"
-                          >
-                            <Trash2 size={15} />
-                          </button>
                           <h3 className="font-bold text-gray-800 text-sm truncate">
                             {item.title}
                           </h3>
+                          <button
+                            type="button"
+                            onClick={() => dispatch(removeFromCart(item.id))}
+                            className="text-gray-300 hover:text-red-500 transition-colors duration-200 mt-0.5 shrink-0"
+                            aria-label="حذف من السلة"
+                          >
+                            <Trash2 size={15} />
+                          </button>
                         </div>
 
-                        <p className="text-[#CBA65E] font-black text-sm mt-1">
-                          ج.م {price.toFixed(2)}
+                        <p className="text-[#CBA65E] font-bold text-sm mt-1">
+                          {price.toFixed(2)} ج.م
                         </p>
 
-                        <div className="flex items-center justify-end gap-2 mt-auto">
+                        <div className="flex items-center justify-start gap-2 mt-auto">
                           <div className="flex items-center gap-2 border border-gray-200 rounded-full px-1">
                             <button
                               type="button"
@@ -137,10 +139,10 @@ const CartDrawer = () => {
             {items.length > 0 && (
               <div className="border-t border-gray-100 p-5 flex flex-col gap-4">
                 <div className="flex items-center justify-between text-gray-800">
-                  <span className="font-black text-lg">
-                    ج.م {subtotal.toFixed(2)}
-                  </span>
                   <span className="font-medium">الإجمالي</span>
+                  <span className="font-bold text-lg">
+                    {subtotal.toFixed(2)} ج.م
+                  </span>
                 </div>
                 <Link
                   to="/checkout"

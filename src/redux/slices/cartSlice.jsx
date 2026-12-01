@@ -1,11 +1,20 @@
 import { createSlice } from "@reduxjs/toolkit";
+import furnitureProducts from "@/data/furnituredata";
 
 const CART_STORAGE_KEY = "aurelien_cart";
 
 const loadCartFromStorage = () => {
   try {
     const stored = localStorage.getItem(CART_STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
+    if (!stored) return [];
+    // نحدّث بيانات المنتج (الصورة والسعر) من الكتالوج الحالي، لأن روابط الصور
+    // بتتغير مع كل build، ونشيل أي منتج مبقاش موجود
+    return JSON.parse(stored)
+      .map((item) => {
+        const product = furnitureProducts.find((p) => p.id === item.id);
+        return product ? { ...product, quantity: item.quantity } : null;
+      })
+      .filter(Boolean);
   } catch (error) {
     console.error("فشل تحميل السلة من التخزين المحلي:", error);
     return [];

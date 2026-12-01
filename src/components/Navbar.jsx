@@ -91,7 +91,7 @@ export default function Navbar() {
                 to={item.href}
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
-                  "block text-sm font-medium py-2.5 text-end transition-colors duration-200 " +
+                  "block text-sm font-medium py-2.5 text-start transition-colors duration-200 " +
                   (isActive
                     ? "text-[#CBA65E]"
                     : "text-gray-700 hover:text-[#CBA65E]")

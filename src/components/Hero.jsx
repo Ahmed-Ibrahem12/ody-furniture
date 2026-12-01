@@ -1,15 +1,16 @@
 import { motion } from "framer-motion";
-import img1 from "../assets/d5-render--_eNaluvWv0-unsplash.jpg";
+import { Link } from "react-router-dom";
+import img1 from "../assets/d5-render--_eNaluvWv0-unsplash.jpg?w=1920&format=webp";
 
 const Hero = () => {
   return (
     <div
-      className="relative w-full h-screen bg-cover bg-center flex justify-end items-center overflow-hidden"
+      className="relative w-full h-screen bg-cover bg-center flex justify-start items-center overflow-hidden"
       style={{ backgroundImage: `url(${img1})` }}
     >
-      <div className="absolute inset-0 bg-black/30 backdrop-blur-xs" />
+      <div className="absolute inset-0 bg-linear-to-l from-black/70 via-black/35 to-black/10" />
 
-      <div className="relative z-10 text-end text-white p-6 md:p-15 font-ibm">
+      <div className="relative z-10 text-start text-white p-6 md:p-15 font-ibm">
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -29,16 +30,19 @@ const Hero = () => {
           الفني مع التصميم المعاصر لإنشاء مساحات لا تُنسى.
         </motion.p>
 
-        <motion.button
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          whileHover={{ scale: 1.05, backgroundColor: "#AF8B47" }}
-          whileTap={{ scale: 0.95 }}
-          className="mt-6 cursor-pointer bg-[#CBA65E] text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center focus:ring-4 focus:outline-none focus:ring-blue-300"
+          transition={{ duration: 0.4, delay: 0.35, ease: "easeOut" }}
+          className="mt-6"
         >
-          استكشف المجموعات
-        </motion.button>
+          <Link
+            to="/products"
+            className="inline-block bg-[#CBA65E] hover:bg-[#AF8B47] text-white font-medium rounded-lg text-sm px-6 py-3 transition-colors duration-300 focus:outline-none focus:ring-4 focus:ring-[#CBA65E]/40"
+          >
+            استكشف المجموعات
+          </Link>
+        </motion.div>
       </div>
     </div>
   );

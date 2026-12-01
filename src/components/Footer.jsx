@@ -83,14 +83,14 @@ const Footer = () => {
   return (
     <footer className="bg-[#111111] text-white pt-16 pb-8 px-4 md:px-8 lg:px-16">
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-end">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-start">
           {/* لوجو ووصف */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col gap-4 items-end"
+            className="flex flex-col gap-4 items-start"
           >
             <NavLink to="/" className="flex items-center gap-2">
               <span className="text-xl font-bold text-white">
@@ -131,20 +131,25 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-col gap-3 items-end"
+            className="flex flex-col gap-3 items-start"
           >
             <h3 className="text-lg font-bold mb-2">
               روابط سريعة
               <span className="block w-10 h-0.5 bg-[#CBA65E] mt-2 mr-0" />
             </h3>
-            {["الرئيسية", "المجموعات", "من نحن", "تواصل معنا"].map((link) => (
-              <a
-                key={link}
-                href="#"
+            {[
+              { label: "الرئيسية", to: "/" },
+              { label: "المنتجات", to: "/products" },
+              { label: "من نحن", to: "/about" },
+              { label: "تواصل معنا", to: "/contact" },
+            ].map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
                 className="text-gray-400 hover:text-[#CBA65E] transition-colors duration-300 text-sm"
               >
-                {link}
-              </a>
+                {link.label}
+              </NavLink>
             ))}
           </motion.div>
 
@@ -154,7 +159,7 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col gap-3 items-end"
+            className="flex flex-col gap-3 items-start"
           >
             <h3 className="text-lg font-bold mb-2">
               تواصل معنا
@@ -190,7 +195,7 @@ const Footer = () => {
         <div className="w-full h-px bg-gray-800" />
 
         {/* حقوق الملكية */}
-        <div className="flex flex-col md:flex-row-reverse justify-between items-center gap-3 text-gray-500 text-xs">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-gray-500 text-xs">
           <p>
             © {new Date().getFullYear()} أوريليان هيريتيج. جميع الحقوق محفوظة.
           </p>
